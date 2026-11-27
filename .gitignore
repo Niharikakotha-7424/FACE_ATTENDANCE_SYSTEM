@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+attendance.db
+results/latest_prediction.json
+dataset/

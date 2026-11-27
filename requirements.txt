@@ -1,0 +1,10 @@
+
+opencv-contrib-python
+numpy
+pandas
+scikit-learn
+matplotlib
+streamlit
+streamlit-autorefresh
+Pillow
+joblib
