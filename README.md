@@ -2,12 +2,15 @@
 
 ## 1. Project Overview
 
-Real-Time Face Recognition Attendance System is a Python-based face recognition demonstration project that combines Computer Vision, Machine Learning, and a web-based dashboard.
+Real-Time Face Recognition Attendance System is a Python-based educational demonstration project that combines Computer Vision, Machine Learning, and a web-based dashboard.
 
 The system uses the Labeled Faces in the Wild (LFW) dataset to perform face recognition experiments and webcam-based candidate prediction.
 
+It also provides an interactive Streamlit dashboard for visualizing model performance, analyzing unknown-face rejection, monitoring live predictions, and managing demonstration attendance records.
+
 ## 2. Features
 
+### Face Recognition
 - Face detection using OpenCV Haar Cascade.
 - Facial image preprocessing.
 - HOG feature extraction.
@@ -15,9 +18,29 @@ The system uses the Labeled Faces in the Wild (LFW) dataset to perform face reco
 - LBPH and HOG + SVM model comparison.
 - Experimental unknown-face rejection analysis.
 - Real-time webcam candidate prediction.
+
+### Dashboard
 - Interactive Streamlit dashboard.
-- SQLite database for demonstration attendance records.
+- Overview page with attendance statistics.
+- Model performance visualization.
+- Unknown-face rejection analysis.
+- Live webcam prediction monitoring.
 - Automatic dashboard refresh.
+- Light lavender dashboard theme with a dark sidebar.
+
+### Attendance Management
+- SQLite database for demonstration attendance records.
+- Manual demo attendance entry.
+- Duplicate attendance prevention for the same identity on the same date.
+- Attendance Records with Today, Choose Date, and All History filters.
+- Attendance Summary dashboard.
+- Total demo records and unique identity statistics.
+- Attendance trend visualization.
+- Identity-wise attendance summary.
+- Last 7 Days, Last 30 Days, and All History filters.
+- Custom Date Range selection using start and end dates.
+
+**Note:** Attendance records are manually added demonstration records. The system does not automatically mark real student attendance.
 
 ## 3. Technologies Used
 
@@ -37,7 +60,7 @@ The system uses the Labeled Faces in the Wild (LFW) dataset to perform face reco
 
 ## 4. Dataset
 
-Dataset: Labeled Faces in the Wild (LFW)
+**Dataset:** Labeled Faces in the Wild (LFW)
 
 - Total identities: 5,749
 - Total images: 13,233
@@ -62,9 +85,8 @@ HOG + SVM achieved better evaluation scores on this experimental test subset.
 
 ## 6. Project Structure
 
-
-
-Real-Time-Face-Recognition-Attendance/
+```text
+FACE_ATTENDANCE_SYSTEM/
 │
 ├── models/
 │   ├── hog_svm_model.pkl
@@ -72,36 +94,46 @@ Real-Time-Face-Recognition-Attendance/
 │
 ├── results/
 │   ├── graphs/
+│   │   ├── accuracy.png
+│   │   ├── f1_score.png
+│   │   ├── precision.png
+│   │   ├── recall.png
+│   │   └── threshold_analysis.png
+│   │
 │   ├── model_comparison.csv
+│   ├── threshold_analysis.csv
 │   ├── unknown_validation.csv
-│   └── threshold_analysis.csv
+│   ├── dataset_manifest.csv
+│   └── train_test_manifest.csv
 │
 ├── src/
-│   ├── webcam_test.py
+│   ├── analyze_thresholds.py
 │   ├── face_detection.py
 │   ├── inspect_dataset.py
-│   ├── preprocess_dataset.py
 │   ├── prepare_dataset.py
-│   ├── train_models.py
+│   ├── preprocess_dataset.py
 │   ├── save_final_model.py
-│   ├── webcam_recognition.py
+│   ├── train_models.py
 │   ├── validate_unknown_faces.py
-│   ├── analyze_thresholds.py
 │   ├── visualize_results.py
-│   └── plot_thresholds.py
+│   ├── webcam_recognition.py
+│   └── webcam_test.py
+│
+├── .streamlit/
+│   └── config.toml
 │
 ├── app.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-
+```
 
 ## 7. Installation
 
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Niharikakotha-7424/FACE_ATTENDANCE_SYSTEM.git
 ```
 
 ### Step 2: Open the project folder
@@ -148,7 +180,15 @@ Open a second terminal and activate the virtual environment:
 python -m streamlit run app.py
 ```
 
-The dashboard displays model performance, unknown-face rejection analysis, live webcam prediction information, and demonstration attendance records.
+The dashboard provides access to:
+
+- Overview
+- Add Demo Attendance
+- Attendance Summary
+- Model Performance
+- Unknown Face Analysis
+- Live Webcam Prediction
+- Attendance Records
 
 ## 9. Results
 
@@ -160,19 +200,21 @@ The project successfully demonstrates:
 - Experimental unknown-face rejection.
 - Live prediction updates in the Streamlit dashboard.
 - SQLite demonstration record storage.
-
+- Attendance summary and date-wise reporting.
+- Custom date range filtering.
+- Duplicate demo attendance prevention.
 
 ## 10. Limitations
 
 - The system predicts candidate identities from a limited set of 20 LFW identities.
 - Candidate predictions are not verified identities.
 - The webcam user may not belong to the trained identity classes.
+- The SVM score is not a calibrated probability.
 - Unknown-face rejection threshold is experimental and requires independent validation.
 - The threshold was selected and evaluated on the same validation data.
 - LFW dataset images are used for demonstration, not actual college student enrollment.
 - Attendance records are manually added demo records and are not real student attendance.
 - The system is an educational prototype, not a production-ready attendance solution.
-
 
 ## 11. Future Enhancements
 
